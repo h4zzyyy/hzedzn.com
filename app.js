@@ -148,9 +148,10 @@ const show=v=>{
 };
 const go=()=>{
  const h=location.hash.slice(1);
+ if($('box').open)$('box').close();
  if(Object.hasOwn(V,h)){show(h);scrollTo({top:0,behavior:'instant'})}
  else if(Object.hasOwn(P,h)){show(P[h][0]);requestAnimationFrame(()=>$(h)?.scrollIntoView({behavior:'instant'}))}
- else if(!cur)show('work');
+ else if(!h||!cur){show('work');scrollTo({top:0,behavior:'instant'})}
 };
 addEventListener('hashchange',go);
 
